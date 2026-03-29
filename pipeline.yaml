@@ -1,0 +1,17 @@
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: 17
+      - name: Backend Tests
+        run: mvn test -f backend
+      - name: Contract Tests
+        run: mvn test -f contract-tests
+      - name: UI Tests
+        run: mvn test -f ui-tests
+      - name: Performance Tests
+        run: mvn jmeter:jmeter -f performance-tests
